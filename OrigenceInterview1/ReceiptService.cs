@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,14 +7,20 @@ namespace OrigenceInterview1
 {
     public class ReceiptService: IReceiptService
     {
-        public IPricingService PricingService { get; }
+        private readonly IPricingService _pricingService;
+
         public ReceiptService(IPricingService pricingService) {
-            PricingService = pricingService;
+            _pricingService = pricingService;
         }
 
         public Receipt GenerateReceipt(Ticket ticket)
         {
-            var amount = PricingService.CalculatePrice(ticket);
+            var service = GetPricingService(ticket.Vehicle);
+            if (service == null) {
+                service = _pricingService;
+            }
+
+            var amount = service.CalculatePrice(ticket);
             return new Receipt
             {
                 TicketNumber = ticket.TicketNumber,
@@ -22,6 +29,21 @@ namespace OrigenceInterview1
                 ExitTime = DateTime.Now,
                 TotalAmount = amount
             };
+        }
+
+        public IPricingService? GetPricingService(Vehicle vehicle) { 
+            if (vehicle.VehicleType == VehicleType.Motorcycle)
+            {
+                return new MotorcyclePricingService();
+            }
+            else if (vehicle.VehicleType == VehicleType.Truck)
+            {
+                return new TruckPricingService(); ;
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 }
