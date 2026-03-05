@@ -30,8 +30,8 @@ namespace OrigenceInterview1
 
         public ParkingSpot UnassignParkingSpotToVehicle(Vehicle vehicle, ParkingSpot parkingSpot)
         {
-            parkingSpot.IsOccupied = true;
-            parkingSpot.ParkedVehicle = vehicle;
+            parkingSpot.IsOccupied = false;
+            parkingSpot.ParkedVehicle = null;
             return parkingSpot;
 
         }
