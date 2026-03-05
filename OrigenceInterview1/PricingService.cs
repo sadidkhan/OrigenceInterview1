@@ -17,7 +17,7 @@ namespace OrigenceInterview1
             //{
             //   amount += spot.ParkingRate; // Assuming each parking spot has a rate
             //}
-            decimal pricePerHour = 1; // Example price per hour
+            decimal pricePerHour = 10; // Example price per hour
             return (decimal)duration.TotalHours * pricePerHour;
         }
     }

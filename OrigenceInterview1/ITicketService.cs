@@ -6,6 +6,6 @@ namespace OrigenceInterview1
 {
     public interface ITicketService
     {
-        public Ticket GenerateTicket(Vehicle vehicle);
+        public Ticket GenerateTicket(Vehicle vehicle, ParkingSpot parkingSpot);
     }
 }

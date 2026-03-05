@@ -10,16 +10,23 @@ namespace OrigenceInterview1
         public ParkingFloor Floor2 { get; }
         public ITicketService TicketService { get; }
         public IParkingService ParkingService { get; }
-        private readonly IReceiptService ReceiptService;
+        public IReceiptService ReceiptService { get; }
 
 
-        public ParkingLot(ITicketService ticketService, IParkingService parkingService, IReceiptService receiptService) {
-
-            Floor1 = new ParkingFloor(1);
-            Floor2 = new ParkingFloor(2);
+        public ParkingLot(ITicketService ticketService, IParkingService parkingService, IReceiptService receiptService, IEnumerable<ParkingFloor> floors)
+        {
+            var list = floors.ToList();
+            Floor1 = list[0];
+            Floor2 = list[1];
             TicketService = ticketService;
             ParkingService = parkingService;
             ReceiptService = receiptService;
+        }
+
+        public List<ParkingSpot> GetAvailableParkingSpots()
+        {
+            var parkingSpots = ParkingService.GetAllAvailableParkingSpots();
+            return parkingSpots;
         }
 
         public Ticket Park(Vehicle vehicle) { 
@@ -32,21 +39,18 @@ namespace OrigenceInterview1
             }
 
             var availableSpot = availableSpots[0];
-            var ticket = TicketService.GenerateTicket(vehicle);
-            availableSpot.IsOccupied = true;
-            availableSpot.ParkedVehicle = vehicle;
+            var assignedSpot = ParkingService.AssignParkingSpotToVehicle(vehicle, availableSpot);
+            var ticket = TicketService.GenerateTicket(vehicle, assignedSpot);
             return ticket;
 
         }
 
         public Receipt Leave(Ticket ticket) {
             try {
-                var vehicle = ParkingService.FindVehicle(ticket);
-                var spot = ticket.ParkingSpot;
-                spot.IsOccupied = false;
-                spot.ParkedVehicle = null;
-
                 var receipt = ReceiptService.GenerateReceipt(ticket);
+                var vehicle = ParkingService.FindVehicle(ticket);
+                var unassinedSpot = ParkingService.UnassignParkingSpotToVehicle(vehicle, ticket.ParkingSpot);
+
                 return receipt;
 
             }

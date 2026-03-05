@@ -7,9 +7,14 @@ namespace Test
         [Fact]
         public void TestIfGetAvailableSpotsReturns_Spots()
         {
-            var service = new OrigenceInterview1.ParkingService(new OrigenceInterview1.ParkingFloor(1), new OrigenceInterview1.ParkingFloor(2));
+            List<ParkingFloor> parkingFloors = new List<ParkingFloor>
+            {
+                new ParkingFloor(1),
+                new ParkingFloor(2)
+            };
+            var parkingService = new ParkingService(parkingFloors);
 
-            var availableSpots = service.GetAllAvailableParkingSpots();
+            var availableSpots = parkingService.GetAllAvailableParkingSpots();
 
             Assert.NotNull(availableSpots);
         }
@@ -17,10 +22,16 @@ namespace Test
         [Fact]
         public void ParkingSHouldReturnTicket()
         {
-            var parkingService = new OrigenceInterview1.ParkingService(new OrigenceInterview1.ParkingFloor(1), new OrigenceInterview1.ParkingFloor(2));
-            var receiptService = new OrigenceInterview1.ReceiptService(new OrigenceInterview1.BasicPricingService());
+            List<ParkingFloor> parkingFloors = new List<ParkingFloor>
+            {
+                new ParkingFloor(1),
+                new ParkingFloor(2)
+            };
+            var parkingService = new ParkingService(parkingFloors);
+            var receiptService = new ReceiptService(new BasicPricingService());
+            var ticketService = new TicketService();
 
-            var parkingLot = new OrigenceInterview1.ParkingLot(new OrigenceInterview1.TicketService(), parkingService, receiptService);
+            var parkingLot = new ParkingLot(ticketService, parkingService, receiptService, parkingFloors);
 
             var vehicle = new OrigenceInterview1.Vehicle { LicensePlate = "ABC123" };
             var ticket = parkingLot.Park(vehicle);

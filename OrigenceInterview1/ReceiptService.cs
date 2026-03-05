@@ -6,20 +6,21 @@ namespace OrigenceInterview1
 {
     public class ReceiptService: IReceiptService
     {
-        private readonly IPricingService pricingService;
+        public IPricingService PricingService { get; }
         public ReceiptService(IPricingService pricingService) {
-            pricingService = pricingService;
+            PricingService = pricingService;
         }
 
         public Receipt GenerateReceipt(Ticket ticket)
         {
+            var amount = PricingService.CalculatePrice(ticket);
             return new Receipt
             {
                 TicketNumber = ticket.TicketNumber,
                 ParkingSpotNumber = ticket.ParkingSpot.SpotNumber,
                 EntryTime = ticket.EntryTime,
                 ExitTime = DateTime.Now,
-                TotalAmount = pricingService.CalculatePrice(ticket)
+                TotalAmount = amount
             };
         }
     }

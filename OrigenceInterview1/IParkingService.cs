@@ -9,5 +9,7 @@ namespace OrigenceInterview1
         public List<ParkingSpot> GetAvailableParkingSpotsPerFloor(ParkingFloor parkingFloor);
         public List<ParkingSpot> GetAllAvailableParkingSpots();
         public Vehicle FindVehicle(Ticket ticket);
+        public ParkingSpot AssignParkingSpotToVehicle(Vehicle vehicle, ParkingSpot parkingSpot);
+        public ParkingSpot UnassignParkingSpotToVehicle(Vehicle vehicle, ParkingSpot parkingSpot);
     }
 }
